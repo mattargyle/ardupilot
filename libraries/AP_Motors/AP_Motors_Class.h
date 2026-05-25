@@ -98,6 +98,10 @@ public:
         MOTOR_FRAME_TYPE_NYT_X = 17, // X frame, no differential torque for yaw
         MOTOR_FRAME_TYPE_BF_X_REV = 18, // X frame, betaflight ordering, reversed motors
         MOTOR_FRAME_TYPE_Y4 = 19, //Y4 Quadrotor frame
+        MOTOR_FRAME_TYPE_DC = 68, //custom
+        MOTOR_FRAME_TYPE_CUSTOM = 69, //custom
+        MOTOR_FRAME_TYPE_CUSTOM_RAW = 70, // custom - Using add_motor_raw option
+        MOTOR_FRAME_TYPE_CUSTOM_4_0 = 71, //custom - Using add_motor_raw option
     };
 
 

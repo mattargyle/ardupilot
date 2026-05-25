@@ -842,6 +842,51 @@ bool AP_MotorsMatrix::setup_hexa_matrix(motor_frame_type frame_type)
         add_motors(motors, ARRAY_SIZE(motors));
         break;
     }
+    case MOTOR_FRAME_TYPE_CUSTOM:
+        /*
+         * custom
+         * 2019.10.18
+         * Only using the motor angles. Note the moment arms for motors 4 and 6 are 88% the length of the other 4
+         */
+        _frame_type_string = "CUSTOM";
+        add_motor(AP_MOTORS_MOT_1, 90, AP_MOTORS_MATRIX_YAW_FACTOR_CW, 2);
+        add_motor(AP_MOTORS_MOT_2, -90, AP_MOTORS_MATRIX_YAW_FACTOR_CCW, 5);
+        add_motor(AP_MOTORS_MOT_3, -39, AP_MOTORS_MATRIX_YAW_FACTOR_CW, 6);
+        add_motor(AP_MOTORS_MOT_4, 144, AP_MOTORS_MATRIX_YAW_FACTOR_CCW, 3);
+        add_motor(AP_MOTORS_MOT_5, 39, AP_MOTORS_MATRIX_YAW_FACTOR_CCW, 1);
+        add_motor(AP_MOTORS_MOT_6, -144, AP_MOTORS_MATRIX_YAW_FACTOR_CW, 4);
+        break;
+
+    case MOTOR_FRAME_TYPE_CUSTOM_RAW:
+        /*
+         * custom
+         * 2019.10.18
+         * Using the moment arms and the motor angles
+         */
+        _frame_type_string = "CUSTOM_RAW";
+        add_motor_raw(AP_MOTORS_MOT_1, -1.0, 0.0, AP_MOTORS_MATRIX_YAW_FACTOR_CW, 2);
+        add_motor_raw(AP_MOTORS_MOT_2, 1.0, 0.0, AP_MOTORS_MATRIX_YAW_FACTOR_CCW, 5);
+        add_motor_raw(AP_MOTORS_MOT_3, 0.629, 0.777, AP_MOTORS_MATRIX_YAW_FACTOR_CW, 6);
+        add_motor_raw(AP_MOTORS_MOT_4, -0.5187, -0.7139, 0.88 * float(AP_MOTORS_MATRIX_YAW_FACTOR_CCW), 3);
+        add_motor_raw(AP_MOTORS_MOT_5, -0.629, 0.777, AP_MOTORS_MATRIX_YAW_FACTOR_CCW, 1);
+        add_motor_raw(AP_MOTORS_MOT_6, 0.5187, -0.7139, 0.88 * float(AP_MOTORS_MATRIX_YAW_FACTOR_CW), 4);
+        break;
+
+    case MOTOR_FRAME_TYPE_CUSTOM_4_0:
+        /*
+         * custom 4.0
+         * 2022.5.17
+         * Using the moment arms and the motor angles for the 4_0 variant
+         */
+        _frame_type_string = "CUSTOM_4_0";
+        add_motor_raw(AP_MOTORS_MOT_1, -0.99796516, -0.06376156, AP_MOTORS_MATRIX_YAW_FACTOR_CW, 2);
+        add_motor_raw(AP_MOTORS_MOT_2, 0.99796516, -0.06376156, AP_MOTORS_MATRIX_YAW_FACTOR_CCW, 5);
+        add_motor_raw(AP_MOTORS_MOT_3, 0.63121788, 0.70949612, 0.94964244 * AP_MOTORS_MATRIX_YAW_FACTOR_CW, 6);
+        add_motor_raw(AP_MOTORS_MOT_4, -0.51453925, -0.77794835, 0.93271339 * AP_MOTORS_MATRIX_YAW_FACTOR_CCW, 3);
+        add_motor_raw(AP_MOTORS_MOT_5, -0.63121788, 0.70949612, 0.94964244 * AP_MOTORS_MATRIX_YAW_FACTOR_CCW, 1);
+        add_motor_raw(AP_MOTORS_MOT_6, 0.51453925, -0.77794835, 0.93271339 * AP_MOTORS_MATRIX_YAW_FACTOR_CW, 4);
+        break;
+
     default:
         // hexa frame class does not support this frame type
         return false;
