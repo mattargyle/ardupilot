@@ -136,7 +136,7 @@ be aware that the FCU integrates it.
 
 `shape_vel_accel_xy` (AP_Math/control.cpp) in both versions:
 
-```
+```text
 vel_error    = v_cmd − v_desired
 a_corr       = sqrt_controller(vel_error, KPa = J/A, J, dt)      // J = PSC_NE_JERK, A = WP_ACC
 a_corr       = <direction-aware limit to A>                       // CHANGED, §3.4

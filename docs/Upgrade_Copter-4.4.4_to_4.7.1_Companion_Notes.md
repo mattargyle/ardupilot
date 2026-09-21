@@ -58,6 +58,7 @@ of both tags unless marked "release notes only".
 ## 2. MAVLink interface
 
 ### 2.1 Command transport
+
 * `COMMAND_LONG` is now a shim that converts to `COMMAND_INT`; every command is accepted on both
   transports. In 4.4.4 most Copter commands (NAV_TAKEOFF, CONDITION_YAW, DO_CHANGE_SPEED,
   MISSION_START, DO_MOTOR_TEST, DO_LAND_START, NAV_LAND, …) were COMMAND_LONG-only and returned
@@ -91,6 +92,7 @@ of both tags unless marked "release notes only".
 `NAV_LOITER_UNLIM`, `NAV_RETURN_TO_LAUNCH` are unchanged.
 
 ### 2.3 Messages
+
 * **Removed handlers:** `MOUNT_CONTROL`, `MOUNT_CONFIGURE`, `HIL_GPS`, the `RALLY_POINT` protocol
   (use mission-item protocol with `MAV_MISSION_TYPE_RALLY`). `BATTERY2` is no longer sent.
 * **Not streamed by default any more:** `RANGEFINDER` (use `DISTANCE_SENSOR`), `HWSTATUS`.
@@ -125,6 +127,7 @@ of both tags unless marked "release notes only".
 ## 3. Failsafes
 
 ### 3.1 GCS failsafe (`FS_GCS_ENABLE`, default 0)
+
 * Heartbeats (and `MANUAL_CONTROL`) from any system ID in `MAV_GCS_SYSID`…`MAV_GCS_SYSID_HI`
   reset the timer. With `MAV_GCS_SYSID_HI ≤ MAV_GCS_SYSID` only the single ID counts (4.4.4
   behaviour). The last-seen time per link is now logged in the `MAV` message.
@@ -134,6 +137,7 @@ of both tags unless marked "release notes only".
   the GCS-failsafe action (release notes).
 
 ### 3.2 Radio failsafe (`FS_THR_ENABLE`, default 1 = RTL)
+
 * Values 0–7 unchanged; `FS_OPTIONS` bit 2 "continue if in Guided on RC failsafe" unchanged.
 * `FS_THR_ENABLE = 0` now clears any latched radio failsafe each loop.
 * Stabilize, Acro, Drift and Turtle cannot be entered during an RC failsafe; Guided is unaffected.
@@ -148,6 +152,7 @@ of both tags unless marked "release notes only".
   refused in non-manual-throttle modes unless landed.
 
 ### 3.3 EKF failsafe
+
 * Variances are low-pass filtered by `FS_EKF_FILT` (default 5 Hz) before comparison with
   `FS_EKF_THRESH`, which reduces spurious triggers on transients. `FS_EKF_THRESH = 0` is now
   documented as "Disabled".
@@ -161,16 +166,19 @@ of both tags unless marked "release notes only".
 * External-AHRS variances are now used by the EKF failsafe and arming checks.
 
 ### 3.4 Dead reckoning (`FS_DR_ENABLE`, default RTL; `FS_DR_TIMEOUT` 30 s)
+
 Unchanged apart from the `requires_position()` rename. `MAV_CMD_EXTERNAL_POSITION_ESTIMATE`
 (4.5+) lets the companion inject an approximate position while dead-reckoning.
 
 ### 3.5 Battery failsafe
+
 * `BATT_FS_LOW_ACT`/`CRT_ACT` value 0 is now "Warn only", value 7 = Brake or Land added
   (Copter). Values 1–6 unchanged.
 * A battery-monitor *failure* now raises the battery failsafe but takes no action (release notes).
 * New `BATTx_OPTIONS` bits (internal-use-only battery, sum-monitor min voltage, …).
 
 ### 3.6 Vibration, terrain, crash, thrust loss
+
 * Vibration failsafe (`FS_VIBE_ENABLE`) unchanged; the position controller now reads the
   vibration-compensated vertical velocity directly from AHRS.
 * Terrain failsafe logic unchanged; message now names the source ("data missing", "Rangefinder
